@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — CorpNet Enterprise Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f4c81'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f59e0b' font-size='19' font-weight='900' font-family='Inter,sans-serif'>C</text></svg>">
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <div class="mark">C</div>
+    <div class="brand-text">
+      <div class="brand-name">CorpNet</div>
+      <div class="brand-sub">Enterprise Portal</div>
+    </div>
+  </div>
+  <div class="topnav-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Search users, settings, logs…">
+  </div>
+  <div class="topnav-actions">
+    <button class="topnav-btn">🔔</button>
+    <button class="topnav-btn">❓</button>
+    <div class="topnav-divider"></div>
+    <div class="topnav-user">
+      <div class="avatar">JS</div>
+      <div class="uinfo">
+        <div class="uname">John Smith</div>
+        <div class="urole">Administrator</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Workspace</div>
+    <a href="/dashboard" class="sidebar-link"><span class="icon">🏠</span><span class="label">Overview</span></a>
+    <a href="/employees" class="sidebar-link"><span class="icon">👥</span><span class="label">Employees</span></a>
+    <a href="/reports" class="sidebar-link"><span class="icon">📊</span><span class="label">Reports</span></a>
+    <a href="/documents" class="sidebar-link"><span class="icon">📁</span><span class="label">Documents</span></a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Operations</div>
+    <a href="/api/servers" class="sidebar-link"><span class="icon">🖥️</span><span class="label">Infrastructure</span></a>
+    <a href="/api/logs" class="sidebar-link"><span class="icon">📋</span><span class="label">Audit Logs</span></a>
+    <a href="/security" class="sidebar-link"><span class="icon">🛡️</span><span class="label">Security</span></a>
+    <a href="/backup" class="sidebar-link"><span class="icon">💾</span><span class="label">Backups</span></a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Administration</div>
+    <a href="/admin" class="sidebar-link active"><span class="icon">⚙️</span><span class="label">Admin Panel</span></a>
+    <a href="/api/config" class="sidebar-link"><span class="icon">🔧</span><span class="label">Configuration</span></a>
+    <a href="/api/keys" class="sidebar-link"><span class="icon">🔑</span><span class="label">API Keys</span></a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="sidebar-footer-user">
+      <div class="ava">J</div>
+      <div class="info"><div class="name">John Smith</div><div class="dept">IT Security Admin</div></div>
+      <span class="sidebar-logout logout-link" title="Sign out">⏻</span>
+    </div>
+    <div style="margin-top:10px;font-size:11.5px;color:var(--text-muted);text-align:center;">
+      Session: <strong id="session-timer" style="color:var(--text-2);">--:--</strong>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="page-wrap">
+<div class="main-content">
+
+  <div class="alert alert-danger mb-20">
+    <span class="alert-icon">🔒</span>
+    <div class="alert-content">
+      <div class="alert-title">Restricted Administrative Area</div>
+      All actions in this panel are audited. Unauthorized access or misuse will result in immediate account suspension and legal action.
+    </div>
+  </div>
+
+  <div class="page-header-row">
+    <div class="page-header" style="margin-bottom:0;">
+      <div class="breadcrumb"><a href="/dashboard">Portal</a><span class="sep">›</span><span>Administration</span><span class="sep">›</span><span>Admin Panel</span></div>
+      <h1 class="page-title">⚙️ Administration</h1>
+      <p class="page-subtitle">System configuration, user management, and infrastructure control.</p>
+    </div>
+    <div class="page-actions">
+      <a href="/api/logs" class="btn btn-outline btn-sm">📋 Audit Log</a>
+      <a href="/api/config" class="btn btn-primary btn-sm">🔧 System Config</a>
+    </div>
+  </div>
+
+  <!-- Quick stats -->
+  <div class="stats-row" style="margin-top:20px;grid-template-columns:repeat(4,1fr);">
+    <div class="stat-card blue">
+      <div class="sc-label">Total Users</div>
+      <div class="sc-row"><div class="sc-value" data-count="152">0</div><div class="sc-icon">👥</div></div>
+      <div class="sc-change neutral">12 admins, 140 standard</div>
+    </div>
+    <div class="stat-card green">
+      <div class="sc-label">Active Sessions</div>
+      <div class="sc-row"><div class="sc-value" data-count="48">0</div><div class="sc-icon">🌐</div></div>
+      <div class="sc-change up"><span class="arrow">↑</span> 6 more than yesterday</div>
+    </div>
+    <div class="stat-card amber">
+      <div class="sc-label">Pending Approvals</div>
+      <div class="sc-row"><div class="sc-value" data-count="7">0</div><div class="sc-icon">✅</div></div>
+      <div class="sc-change down">3 access requests</div>
+    </div>
+    <div class="stat-card red">
+      <div class="sc-label">Failed Logins (24h)</div>
+      <div class="sc-row"><div class="sc-value" data-count="23">0</div><div class="sc-icon">🚨</div></div>
+      <div class="sc-change down">5 from external IPs</div>
+    </div>
+  </div>
+
+  <div class="two-col mb-20" style="margin-top:20px;">
+
+    <!-- User Management -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">👥 User Management</div>
+        <a href="/admin/users" class="btn btn-primary btn-sm">+ New User</a>
+      </div>
+      <div class="card-body p0">
+        <table class="tbl">
+          <thead>
+            <tr><th>User</th><th>Role</th><th>MFA</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="flex items-center gap-8">
+                  <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#0f4c81,#1a6bb5);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;">J</div>
+                  <div><div class="bold">John Smith</div><div class="muted">jsmith@corpnet.int</div></div>
+                </div>
+              </td>
+              <td><span class="badge badge-red">Administrator</span></td>
+              <td><span class="badge badge-green">✓ Enabled</span></td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td><a href="/admin/users" class="btn btn-ghost btn-xs">Edit</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex items-center gap-8">
+                  <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#059669,#047857);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;">C</div>
+                  <div><div class="bold">Carol Parker</div><div class="muted">carol.p@corpnet.int</div></div>
+                </div>
+              </td>
+              <td><span class="badge badge-blue">SysAdmin</span></td>
+              <td><span class="badge badge-green">✓ Enabled</span></td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td><a href="/admin/users" class="btn btn-ghost btn-xs">Edit</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex items-center gap-8">
+                  <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#5b21b6);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;">B</div>
+                  <div><div class="bold">Bob Martin</div><div class="muted">bmartin@corpnet.int</div></div>
+                </div>
+              </td>
+              <td><span class="badge badge-sky">Analyst</span></td>
+              <td><span class="badge badge-amber">⚠ Pending</span></td>
+              <td><span class="badge badge-green">Active</span></td>
+              <td><a href="/admin/users" class="btn btn-ghost btn-xs">Edit</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex items-center gap-8">
+                  <div style="width:32px;height:32px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text-muted);">T</div>
+                  <div><div class="bold">temp.contractor</div><div class="muted">temp@corpnet.int</div></div>
+                </div>
+              </td>
+              <td><span class="badge badge-gray">Contractor</span></td>
+              <td><span class="badge badge-red">✗ Disabled</span></td>
+              <td><span class="badge badge-amber">Pending Review</span></td>
+              <td><a href="/admin/users" class="btn btn-ghost btn-xs">Review</a></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="flex items-center gap-8">
+                  <div style="width:32px;height:32px;border-radius:50%;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:14px;">👻</div>
+                  <div><div class="bold" style="color:var(--text-muted);">Guest Account</div><div class="muted">guest@corpnet.int</div></div>
+                </div>
+              </td>
+              <td><span class="badge badge-gray">Viewer</span></td>
+              <td><span class="badge badge-gray">— N/A</span></td>
+              <td><span class="badge badge-gray">Inactive</span></td>
+              <td><a href="/admin/users" class="btn btn-ghost btn-xs">Edit</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding:12px 16px;border-top:1px solid var(--border);font-size:12.5px;color:var(--text-muted);">
+          Showing 5 of 152 users &nbsp;·&nbsp; <a href="/employees" style="color:var(--brand-light);text-decoration:none;">View all →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Configuration -->
+    <div style="display:flex;flex-direction:column;gap:20px;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔧 System Configuration</div>
+          <a href="/api/config" class="btn btn-ghost btn-xs">View JSON →</a>
+        </div>
+        <div class="card-body p0">
+          <table class="tbl">
+            <tbody>
+              <tr><td class="bold" style="width:46%;">Environment</td><td><span class="badge badge-red">Production</span></td></tr>
+              <tr><td class="bold">Portal Version</td><td>v2.4.1 (build 20241115)</td></tr>
+              <tr><td class="bold">Database Host</td><td><code class="mono">db.corpnet.internal</code></td></tr>
+              <tr><td class="bold">Database Port</td><td><code class="mono">5432</code></td></tr>
+              <tr><td class="bold">SMTP Server</td><td><code class="mono">smtp.corpnet.int:587</code></td></tr>
+              <tr><td class="bold">Session Timeout</td><td>30 minutes</td></tr>
+              <tr><td class="bold">MFA Policy</td><td><span class="badge badge-green">Enforced (All users)</span></td></tr>
+              <tr><td class="bold">Password Expiry</td><td>90 days</td></tr>
+              <tr><td class="bold">Backup Schedule</td><td>Daily 03:00 UTC</td></tr>
+              <tr><td class="bold">Log Retention</td><td>365 days</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔑 API Keys</div>
+          <a href="/api/keys" class="btn btn-ghost btn-xs">Manage →</a>
+        </div>
+        <div class="card-body p0">
+          <table class="tbl">
+            <tbody>
+              <tr>
+                <td><div class="bold">Master Key</div><div class="muted mono" style="font-size:11px;">FAKE-MASTER-KEY-0000</div></td>
+                <td><span class="badge badge-red">Admin</span></td>
+                <td><a href="/api/keys" class="btn btn-ghost btn-xs">Rotate</a></td>
+              </tr>
+              <tr>
+                <td><div class="bold">Read-Only Key</div><div class="muted mono" style="font-size:11px;">FAKE-READ-KEY-1111</div></td>
+                <td><span class="badge badge-sky">Read</span></td>
+                <td><a href="/api/keys" class="btn btn-ghost btn-xs">Rotate</a></td>
+              </tr>
+              <tr>
+                <td><div class="bold">Webhook Key</div><div class="muted mono" style="font-size:11px;">FAKE-WEBHOOK-2222</div></td>
+                <td><span class="badge badge-teal">Webhook</span></td>
+                <td><a href="/api/keys" class="btn btn-ghost btn-xs">Rotate</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Danger Zone -->
+  <div class="card mb-20" style="border:2px solid #fca5a5;">
+    <div class="card-header" style="background:#fef2f2;border-bottom-color:#fca5a5;">
+      <div class="card-title" style="color:var(--danger);">⚠️ Danger Zone</div>
+      <span class="badge badge-red">Irreversible actions</span>
+    </div>
+    <div class="card-body">
+      <div style="display:flex;flex-direction:column;gap:0;">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #fee2e2;">
+          <div>
+            <div style="font-weight:600;margin-bottom:3px;">Force-expire all active sessions</div>
+            <div style="font-size:13px;color:var(--text-muted);">All 48 currently active users will be immediately logged out and must re-authenticate.</div>
+          </div>
+          <a href="/admin/flush-sessions" data-confirm="Terminate all 48 active user sessions?" class="btn btn-danger btn-sm" style="margin-left:32px;flex-shrink:0;">Force Logout All</a>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #fee2e2;">
+          <div>
+            <div style="font-weight:600;margin-bottom:3px;">Rotate master API key</div>
+            <div style="font-size:13px;color:var(--text-muted);">Current: <code class="mono">FAKE-MASTER-KEY-0000</code> — All integrations using this key will immediately fail until updated.</div>
+          </div>
+          <a href="/api/keys" data-confirm="Rotate master API key? All integrations must be updated immediately." class="btn btn-danger btn-sm" style="margin-left:32px;flex-shrink:0;">Rotate Key</a>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid #fee2e2;">
+          <div>
+            <div style="font-weight:600;margin-bottom:3px;">Download full database backup</div>
+            <div style="font-size:13px;color:var(--text-muted);">Last backup: <strong>2024-11-17 03:00 UTC</strong> — 4.2 GB compressed. Requires admin re-authentication.</div>
+          </div>
+          <a href="/backup" class="btn btn-danger btn-sm" style="margin-left:32px;flex-shrink:0;">📥 Download Backup</a>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 0;">
+          <div>
+            <div style="font-weight:600;margin-bottom:3px;">Export full user database</div>
+            <div style="font-size:13px;color:var(--text-muted);">Export all 152 user records including contact info, roles and access logs. PII — handle with care.</div>
+          </div>
+          <a href="/api/users" data-confirm="Export all user PII data? This action is audited." class="btn btn-danger btn-sm" style="margin-left:32px;flex-shrink:0;">📤 Export Users</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Audit Log Preview -->
+  <div class="card mb-20">
+    <div class="card-header">
+      <div class="card-title">📋 Recent Admin Audit Log</div>
+      <a href="/api/logs" class="btn btn-outline btn-sm">Full Log →</a>
+    </div>
+    <div class="card-body p0">
+      <table class="tbl">
+        <thead>
+          <tr><th>Timestamp (UTC)</th><th>Actor</th><th>Action</th><th>Target</th><th>IP</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="muted">2024-11-17 09:12:04</td>
+            <td class="bold">jsmith</td><td>LOGIN</td><td>Portal</td>
+            <td class="mono muted">10.0.1.52</td>
+            <td><span class="badge badge-green">Success</span></td>
+          </tr>
+          <tr>
+            <td class="muted">2024-11-17 08:55:51</td>
+            <td class="bold">carol.p</td><td>EDIT_USER</td><td>guest (uid:4)</td>
+            <td class="mono muted">10.14.0.32</td>
+            <td><span class="badge badge-green">Success</span></td>
+          </tr>
+          <tr>
+            <td class="muted">2024-11-17 08:30:12</td>
+            <td class="bold">bmartin</td><td>VIEW_REPORT</td><td>Nov-Ops-2024.pdf</td>
+            <td class="mono muted">10.0.1.98</td>
+            <td><span class="badge badge-green">Success</span></td>
+          </tr>
+          <tr style="background:#fef9f9;">
+            <td class="muted">2024-11-16 23:44:08</td>
+            <td class="bold" style="color:var(--danger);">UNKNOWN</td><td>FAILED_LOGIN ×5</td><td>admin (uid:1)</td>
+            <td class="mono" style="color:var(--danger);">203.0.113.42</td>
+            <td><span class="badge badge-red">Blocked</span></td>
+          </tr>
+          <tr>
+            <td class="muted">2024-11-16 20:00:00</td>
+            <td class="bold" style="color:var(--text-muted);">SYSTEM</td><td>BACKUP_COMPLETE</td><td>db-primary (4.2 GB)</td>
+            <td class="mono muted">—</td>
+            <td><span class="badge badge-green">Success</span></td>
+          </tr>
+          <tr>
+            <td class="muted">2024-11-16 15:22:18</td>
+            <td class="bold">jsmith</td><td>KEY_ROTATION</td><td>webhook-key</td>
+            <td class="mono muted">10.0.1.52</td>
+            <td><span class="badge badge-green">Success</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer class="page-footer">
+  <div>CorpNet Enterprise Portal v2.4.1 &nbsp;·&nbsp; © 2024 CorpNet Inc. &nbsp;·&nbsp; Authorized use only. All activity is monitored and logged.</div>
+  <div>🔒 TLS 1.3 &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></div>
+</footer>
+</div>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — CorpNet Enterprise Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f4c81'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f59e0b' font-size='19' font-weight='900' font-family='Inter,sans-serif'>C</text></svg>">
+<style>
+  /* Extra page-specific styles */
+  .login-page { min-height: 100vh; display: grid; grid-template-columns: 1fr 480px; }
+  @media (max-width: 860px) { .login-page { grid-template-columns: 1fr; } .login-panel { display: none !important; } }
+
+  /* SSO icons SVG */
+  .ms-logo { width: 18px; height: 18px; }
+  .g-logo  { width: 18px; height: 18px; }
+
+  /* Checkbox style */
+  input[type=checkbox] { accent-color: var(--brand); width: 15px; height: 15px; cursor: pointer; }
+
+  /* Portal notice banner */
+  .notice-bar {
+    background: #fffbeb; border: 1px solid #fcd34d;
+    border-radius: var(--radius); padding: 10px 14px;
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 13px; color: #78350f; margin-bottom: 24px;
+  }
+  .notice-bar .ni { flex-shrink: 0; }
+
+  /* Step 2 MFA */
+  .mfa-section { display: none; }
+  .mfa-section.show { display: block; }
+  .login-step1.hidden { display: none; }
+
+  .otp-inputs { display: flex; gap: 10px; justify-content: center; margin: 20px 0; }
+  .otp-inputs input {
+    width: 46px; height: 54px;
+    border: 2px solid var(--border-dark); border-radius: var(--radius);
+    text-align: center; font-size: 22px; font-weight: 700;
+    outline: none; transition: var(--transition);
+  }
+  .otp-inputs input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(15,76,129,.1); }
+
+  /* Company info at bottom of left panel */
+  .info-cards { display: flex; gap: 16px; margin-top: 48px; }
+  .info-card {
+    flex: 1; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+    border-radius: var(--radius-lg); padding: 16px;
+  }
+  .info-card .ic-val { font-size: 24px; font-weight: 800; color: #fff; }
+  .info-card .ic-lbl { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="login-page">
+
+  <!-- ── LEFT PANEL ── -->
+  <div class="login-panel" style="display:flex;flex-direction:column;padding:48px 56px;">
+    <div style="position:absolute;inset:0;background:linear-gradient(145deg,#0a3560 0%,#061e3a 55%,#040f1e 100%);"></div>
+    <div style="position:absolute;width:500px;height:500px;border-radius:50%;background:#1a6bb5;filter:blur(100px);opacity:.08;bottom:-150px;right:-150px;"></div>
+    <div style="position:absolute;width:350px;height:350px;border-radius:50%;background:#f59e0b;filter:blur(90px);opacity:.07;top:-80px;left:-80px;"></div>
+    <div style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%;">
+
+      <!-- Brand -->
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:64px;">
+        <div style="width:46px;height:46px;background:#f59e0b;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff;flex-shrink:0;">C</div>
+        <div>
+          <div style="font-size:17px;font-weight:800;color:#fff;letter-spacing:-.3px;">CorpNet</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1px;text-transform:uppercase;">Enterprise Portal</div>
+        </div>
+      </div>
+
+      <!-- Headline -->
+      <h2 style="font-size:34px;font-weight:800;color:#fff;line-height:1.2;letter-spacing:-.5px;margin-bottom:16px;">
+        Your workspace,<br>secured and unified.
+      </h2>
+      <p style="font-size:14.5px;color:rgba(255,255,255,.6);line-height:1.7;max-width:380px;">
+        Access HR, Finance, Operations, and IT systems through one
+        enterprise-grade portal. Single sign-on. Zero friction.
+      </p>
+
+      <!-- Feature list -->
+      <div style="display:flex;flex-direction:column;gap:16px;margin-top:44px;">
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;">🛡️</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.9);">Zero-Trust Access Control</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,.5);margin-top:2px;">Every request verified. MFA enforced across all sessions.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;">📊</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.9);">Real-Time Analytics</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,.5);margin-top:2px;">Live operations dashboards across all business units.</div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:14px;">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;">🔗</div>
+          <div>
+            <div style="font-size:14px;font-weight:600;color:rgba(255,255,255,.9);">150+ Integrations</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,.5);margin-top:2px;">Salesforce, SAP, Workday, Jira, and all core enterprise tools.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="info-cards">
+        <div class="info-card"><div class="ic-val">99.98%</div><div class="ic-lbl">Uptime SLA</div></div>
+        <div class="info-card"><div class="ic-val">1,284</div><div class="ic-lbl">Active users</div></div>
+        <div class="info-card"><div class="ic-val">AES-256</div><div class="ic-lbl">Encryption</div></div>
+      </div>
+
+      <!-- Footer -->
+      <div style="margin-top:auto;padding-top:40px;font-size:12px;color:rgba(255,255,255,.3);">
+        © 2024 CorpNet Inc. &nbsp;·&nbsp; v2.4.1 &nbsp;·&nbsp; All activity is logged and monitored.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RIGHT FORM PANEL ── -->
+  <div class="login-form-side">
+    <div class="login-form-box">
+      <!-- Mini logo on mobile -->
+      <div class="login-form-logo" style="margin-bottom:32px;">
+        <div class="mark">C</div>
+        <div class="text">
+          <div class="n">CorpNet</div>
+          <div class="s">Enterprise Portal</div>
+        </div>
+      </div>
+
+      <!-- STEP 1: Credentials -->
+      <div id="step1">
+        <h1 style="font-size:24px;font-weight:800;color:var(--text);letter-spacing:-.4px;margin-bottom:4px;">Welcome back</h1>
+        <p class="subline" style="font-size:14px;color:var(--text-muted);margin-bottom:28px;">
+          Sign in with your employee credentials.
+        </p>
+
+        <!-- Notice -->
+        <div class="notice-bar">
+          <span class="ni">🔔</span>
+          <div>
+            <strong>CorpNet Single Sign-On:</strong>
+            Use corporate ID (e.g. <code>admin</code> or <code>jsmith</code>) with company password.
+          </div>
+        </div>
+
+        <!-- Error box -->
+        <div class="login-error-box" id="login-error">
+          <span>⚠️</span>
+          <span class="err-msg">Invalid credentials. Please try again.</span>
+        </div>
+
+        <form id="login-form" autocomplete="off" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="username">Employee ID / Email</label>
+            <div class="input-with-icon">
+              <span class="inp-icon">👤</span>
+              <input class="form-control" type="text" id="username" name="username"
+                placeholder="john.smith or jsmith@corpnet.int"
+                autocomplete="username" spellcheck="false" required>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+              <label class="form-label" for="password" style="margin-bottom:0;">Password</label>
+              <a href="/forgot-password" style="font-size:12.5px;color:var(--brand-light);text-decoration:none;">Forgot password?</a>
+            </div>
+            <div class="input-with-icon" style="position:relative;">
+              <span class="inp-icon">🔒</span>
+              <input class="form-control" type="password" id="password" name="password"
+                placeholder="Enter your password" autocomplete="current-password" required>
+              <button type="button" class="pw-toggle" id="pw-toggle" title="Show/hide password">👁</button>
+            </div>
+          </div>
+
+          <div class="login-misc">
+            <label><input type="checkbox" id="remember" name="remember"> Keep me signed in</label>
+          </div>
+
+          <button type="submit" class="login-submit" id="login-btn">
+            Sign In &nbsp;→
+          </button>
+
+          <div class="login-divider">or continue with</div>
+
+          <button type="button" class="sso-btn" onclick="window.location.href='/sso/microsoft'">
+            <svg class="ms-logo" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+              <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+              <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+              <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+            </svg>
+            Sign in with Microsoft
+          </button>
+
+          <div style="margin-top:12px;">
+            <button type="button" class="sso-btn" onclick="window.location.href='/sso/google'">
+              <svg class="g-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Sign in with Google Workspace
+            </button>
+          </div>
+        </form>
+
+        <div class="secure-badge">
+          <span class="lock">🔐</span>
+          Protected by TLS 1.3 encryption &nbsp;·&nbsp; ISO 27001 certified
+        </div>
+        <div class="login-footer-links">
+          <a href="/help">Help & Support</a>
+          <a href="/terms">Terms of Use</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/security">Security</a>
+        </div>
+      </div>
+
+      <!-- STEP 2: MFA (shown after credentials submitted — purely cosmetic) -->
+      <div id="step2" style="display:none;">
+        <div style="text-align:center;margin-bottom:28px;">
+          <div style="width:60px;height:60px;background:var(--brand-xlight);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:16px;">📱</div>
+          <h1 style="font-size:22px;font-weight:800;margin-bottom:6px;">Two-Factor Authentication</h1>
+          <p style="font-size:13.5px;color:var(--text-muted);">Enter the 6-digit code from your authenticator app or sent to <strong>j****@corpnet.int</strong></p>
+        </div>
+        <div class="otp-inputs" id="otp-inputs">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+          <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]">
+        </div>
+        <button class="login-submit" id="mfa-btn">Verify Code</button>
+        <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted);">
+          Didn't receive a code? <a href="#" style="color:var(--brand-light);text-decoration:none;">Resend code</a>
+        </div>
+        <div style="text-align:center;margin-top:12px;">
+          <a href="#" id="back-to-login" style="font-size:13px;color:var(--text-muted);text-decoration:none;">← Back to Sign In</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="/static/js/app.js?v=2.0"></script>
+<script>
+  // Direct login form handler to ensure redirect works without caching
+  document.getElementById('login-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('login-btn');
+    const errorBox = document.getElementById('login-error');
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!username || !password) return;
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> Signing in…';
+    if (errorBox) errorBox.classList.remove('show');
+
+    try {
+      const resp = await fetch('/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await resp.json().catch(() => ({}));
+
+      if (resp.status === 200 || data.status === 'success') {
+        btn.innerHTML = '<span class="spinner"></span> Redirecting to workspace…';
+        setTimeout(() => {
+          window.location.href = data.redirect_url || '/dashboard';
+        }, 500);
+        return;
+      }
+    } catch (err) {
+      console.error(err);
+    }
+
+    // If failed
+    btn.disabled = false;
+    btn.innerHTML = 'Sign In &nbsp;→';
+    if (errorBox) {
+      errorBox.classList.add('show');
+      const errEl = errorBox.querySelector('.err-msg');
+      if (errEl) errEl.textContent = `Login failed for "${username}". Invalid credentials.`;
+    }
+  });
+
+  // OTP input auto-advance
+  document.querySelectorAll('#otp-inputs input').forEach((inp, i, all) => {
+    inp.addEventListener('input', () => {
+      if (inp.value && i < all.length - 1) all[i + 1].focus();
+    });
+    inp.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !inp.value && i > 0) all[i - 1].focus();
+    });
+  });
+
+  // MFA button
+  document.getElementById('mfa-btn')?.addEventListener('click', async function () {
+    this.disabled = true;
+    this.innerHTML = '<span class="spinner"></span> Verifying…';
+    await new Promise(r => setTimeout(r, 1500));
+    this.disabled = false;
+    this.innerHTML = 'Verify Code';
+    document.querySelectorAll('#otp-inputs input').forEach(i => { i.value = ''; i.style.borderColor = '#dc2626'; });
+    document.querySelectorAll('#otp-inputs input')[0].focus();
+  });
+
+  document.getElementById('back-to-login')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.getElementById('step2').style.display = 'none';
+    document.getElementById('step1').style.display = 'block';
+  });
+</script>
+</body>
+</html>

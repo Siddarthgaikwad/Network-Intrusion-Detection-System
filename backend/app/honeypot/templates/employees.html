@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Directory — CorpNet Enterprise Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f4c81'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f59e0b' font-size='19' font-weight='900' font-family='Inter,sans-serif'>C</text></svg>">
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="topnav-brand">
+    <div class="mark">C</div>
+    <div class="brand-text">
+      <div class="brand-name">CorpNet</div>
+      <div class="brand-sub">Enterprise Portal</div>
+    </div>
+  </div>
+  <div class="topnav-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Search employees, titles, teams…" id="emp-search-input">
+  </div>
+  <div class="topnav-actions">
+    <button class="topnav-btn" title="Apps">⊞</button>
+    <button class="topnav-btn" title="Notifications">🔔<span class="badge-dot"></span></button>
+    <button class="topnav-btn" title="Help">❓</button>
+    <div class="topnav-divider"></div>
+    <div class="topnav-user">
+      <div class="avatar">JS</div>
+      <div class="uinfo">
+        <div class="uname">John Smith</div>
+        <div class="urole">Administrator</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Workspace</div>
+    <a href="/dashboard" class="sidebar-link"><span class="icon">🏠</span><span class="label">Overview</span></a>
+    <a href="/employees" class="sidebar-link active"><span class="icon">👥</span><span class="label">Employees</span><span class="count">152</span></a>
+    <a href="/reports" class="sidebar-link"><span class="icon">📊</span><span class="label">Reports</span></a>
+    <a href="/documents" class="sidebar-link"><span class="icon">📁</span><span class="label">Documents</span></a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Operations</div>
+    <a href="/api/servers" class="sidebar-link"><span class="icon">🖥️</span><span class="label">Infrastructure</span></a>
+    <a href="/api/logs" class="sidebar-link"><span class="icon">📋</span><span class="label">Audit Logs</span></a>
+    <a href="/security" class="sidebar-link"><span class="icon">🛡️</span><span class="label">Security</span></a>
+    <a href="/backup" class="sidebar-link"><span class="icon">💾</span><span class="label">Backups</span></a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-label">Administration</div>
+    <a href="/admin" class="sidebar-link"><span class="icon">⚙️</span><span class="label">Admin Panel</span></a>
+    <a href="/api/config" class="sidebar-link"><span class="icon">🔧</span><span class="label">Configuration</span></a>
+    <a href="/api/keys" class="sidebar-link"><span class="icon">🔑</span><span class="label">API Keys</span></a>
+  </div>
+  <div class="sidebar-footer">
+    <div class="sidebar-footer-user">
+      <div class="ava">J</div>
+      <div class="info"><div class="name">John Smith</div><div class="dept">IT Security Admin</div></div>
+      <span class="sidebar-logout logout-link" title="Sign out">⏻</span>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="page-wrap">
+  <div class="main-content">
+    <div class="page-header-row">
+      <div class="page-header" style="margin-bottom:0;">
+        <div class="breadcrumb"><a href="/dashboard">Portal</a><span class="sep">›</span><span>Workspace</span><span class="sep">›</span><span>Employees</span></div>
+        <h1 class="page-title">👥 Corporate Employee Directory</h1>
+        <p class="page-subtitle">Unified global directory — 152 active identities across 6 divisions.</p>
+      </div>
+      <div class="page-actions">
+        <a href="/api/users" class="btn btn-outline btn-sm">📤 Export JSON (API)</a>
+        <a href="/admin/users" class="btn btn-primary btn-sm">+ Provision Employee</a>
+      </div>
+    </div>
+
+    <!-- FILTER ROW -->
+    <div class="card mb-20" style="padding: 12px 18px;">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
+        <div style="display:flex;gap:10px;align-items:center;flex:1;max-width:500px;">
+          <div class="search-input-wrap w-full">
+            <span class="si-icon">🔍</span>
+            <input type="text" id="directory-filter" placeholder="Search by name, role, email, or badge ID…">
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <select class="form-control" style="width:160px;padding:7px 12px;font-size:13px;">
+            <option>All Departments</option>
+            <option>IT & Cyber Defense</option>
+            <option>Corporate Finance</option>
+            <option>Cloud Infrastructure</option>
+            <option>Legal & Compliance</option>
+            <option>Executive Office</option>
+          </select>
+          <select class="form-control" style="width:130px;padding:7px 12px;font-size:13px;">
+            <option>All Statuses</option>
+            <option>Active</option>
+            <option>Pending</option>
+            <option>On Leave</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIRECTORY TABLE -->
+    <div class="card mb-20">
+      <div class="card-header">
+        <div class="card-title">Employee Roster (152 Records)</div>
+        <span class="badge badge-teal">Sync: Active Directory</span>
+      </div>
+      <div class="card-body p0">
+        <div class="table-wrap">
+          <table class="tbl" id="emp-table">
+            <thead>
+              <tr>
+                <th>Identity & Title <span class="sort-icon">↕</span></th>
+                <th>Employee ID</th>
+                <th>Department</th>
+                <th>Access Level</th>
+                <th>Security Cleared</th>
+                <th>Assigned Workstation</th>
+                <th>Status</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="flex items-center gap-12">
+                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0f4c81,#1a6bb5);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">JS</div>
+                    <div>
+                      <div class="bold">John Smith</div>
+                      <div class="muted">jsmith@corpnet.int</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="mono">CN-88401</td>
+                <td>IT & Security</td>
+                <td><span class="badge badge-red">Level 5 (Admin)</span></td>
+                <td><span class="badge badge-green">Top Secret</span></td>
+                <td class="mono muted">WS-SEC-01 (10.0.1.52)</td>
+                <td><span class="badge badge-green"><span class="dot dot-green"></span>Active</span></td>
+                <td><a href="/admin/users" class="btn btn-ghost btn-xs">Manage</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="flex items-center gap-12">
+                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#059669,#047857);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">CP</div>
+                    <div>
+                      <div class="bold">Carol Parker</div>
+                      <div class="muted">carol.p@corpnet.int</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="mono">CN-88402</td>
+                <td>Cloud Infrastructure</td>
+                <td><span class="badge badge-blue">Level 4 (SysAdmin)</span></td>
+                <td><span class="badge badge-green">Secret</span></td>
+                <td class="mono muted">WS-OPS-14 (10.14.0.32)</td>
+                <td><span class="badge badge-green"><span class="dot dot-green"></span>Active</span></td>
+                <td><a href="/admin/users" class="btn btn-ghost btn-xs">Manage</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="flex items-center gap-12">
+                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">BM</div>
+                    <div>
+                      <div class="bold">Bob Martin</div>
+                      <div class="muted">bmartin@corpnet.int</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="mono">CN-88403</td>
+                <td>Corporate Finance</td>
+                <td><span class="badge badge-amber">Level 3 (Analyst)</span></td>
+                <td><span class="badge badge-blue">Confidential</span></td>
+                <td class="mono muted">WS-FIN-08 (10.0.1.98)</td>
+                <td><span class="badge badge-green"><span class="dot dot-green"></span>Active</span></td>
+                <td><a href="/admin/users" class="btn btn-ghost btn-xs">Manage</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="flex items-center gap-12">
+                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#d97706,#b45309);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">AC</div>
+                    <div>
+                      <div class="bold">Alice Chen</div>
+                      <div class="muted">a.chen@corpnet.int</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="mono">CN-88404</td>
+                <td>Software Engineering</td>
+                <td><span class="badge badge-sky">Level 3 (Developer)</span></td>
+                <td><span class="badge badge-blue">Confidential</span></td>
+                <td class="mono muted">WS-ENG-21 (10.0.3.11)</td>
+                <td><span class="badge badge-green"><span class="dot dot-green"></span>Active</span></td>
+                <td><a href="/admin/users" class="btn btn-ghost btn-xs">Manage</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="flex items-center gap-12">
+                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#475569,#334155);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">DR</div>
+                    <div>
+                      <div class="bold">Dave Rogers</div>
+                      <div class="muted">d.rogers@corpnet.int</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="mono">CN-88405</td>
+                <td>Human Resources</td>
+                <td><span class="badge badge-purple">Level 2 (HR Admin)</span></td>
+                <td><span class="badge badge-blue">Confidential</span></td>
+                <td class="mono muted">WS-HR-04 (10.0.4.15)</td>
+                <td><span class="badge badge-green"><span class="dot dot-green"></span>Active</span></td>
+                <td><a href="/admin/users" class="btn btn-ghost btn-xs">Manage</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="flex items-center gap-12">
+                    <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">SW</div>
+                    <div>
+                      <div class="bold">Sarah Wong</div>
+                      <div class="muted">s.wong@corpnet.int</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="mono">CN-88406</td>
+                <td>Legal & General Counsel</td>
+                <td><span class="badge badge-purple">Level 3 (Counsel)</span></td>
+                <td><span class="badge badge-green">Secret</span></td>
+                <td class="mono muted">WS-LEG-02 (10.0.2.19)</td>
+                <td><span class="badge badge-amber"><span class="dot dot-amber"></span>On Leave</span></td>
+                <td><a href="/admin/users" class="btn btn-ghost btn-xs">Manage</a></td>
+              </tr>
+              <tr style="background:#fafafa;">
+                <td>
+                  <div class="flex items-center gap-12">
+                    <div style="width:36px;height:36px;border-radius:50%;background:#e2e8f0;color:#64748b;display:flex;align-items:center;justify-content:center;font-weight:700;">👻</div>
+                    <div>
+                      <div class="bold" style="color:var(--text-muted);">Guest Account (Shared)</div>
+                      <div class="muted">guest@corpnet.int</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="mono">CN-GUEST</td>
+                <td>Auditor Sandbox</td>
+                <td><span class="badge badge-gray">Level 1 (Read-Only)</span></td>
+                <td><span class="badge badge-gray">Unclassified</span></td>
+                <td class="mono muted">DMZ-ISOLATED</td>
+                <td><span class="badge badge-gray">Suspended</span></td>
+                <td><a href="/admin/users" class="btn btn-ghost btn-xs">Audit</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="padding:14px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--text-muted);">
+          <div>Displaying 7 of 152 directory profiles &nbsp;·&nbsp; Page 1 of 22</div>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-outline btn-xs" disabled>Previous</button>
+            <button class="btn btn-primary btn-xs">1</button>
+            <button class="btn btn-outline btn-xs">2</button>
+            <button class="btn btn-outline btn-xs">3</button>
+            <button class="btn btn-outline btn-xs">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="page-footer">
+    <div>CorpNet Enterprise Portal v2.4.1 &nbsp;·&nbsp; Employee Data Classification: Strictly Confidential (PII)</div>
+    <div>🔒 TLS 1.3 &nbsp;·&nbsp; Directory Synchronizer: Healthy</div>
+  </footer>
+</div>
+
+<script src="/static/js/app.js"></script>
+<script>
+  // Simple filter simulation
+  const filterInput = document.getElementById('directory-filter');
+  const table = document.getElementById('emp-table');
+  if (filterInput && table) {
+    filterInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      const rows = table.querySelectorAll('tbody tr');
+      rows.forEach(r => {
+        const text = r.textContent.toLowerCase();
+        r.style.display = text.includes(q) ? '' : 'none';
+      });
+    });
+  }
+</script>
+</body>
+</html>
